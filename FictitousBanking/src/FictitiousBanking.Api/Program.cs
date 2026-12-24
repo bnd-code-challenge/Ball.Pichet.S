@@ -1,4 +1,10 @@
 
+using FictitousBanking.Application.Accounts;
+using FictitousBanking.Domain.Accounts;
+using FictitousBanking.Domain.Iban;
+using FictitousBanking.Infrastructure.Accounts;
+using FictitousBanking.Infrastructure.Iban;
+
 namespace FictitiousBanking.Api;
 
 public class Program
@@ -16,6 +22,10 @@ public class Program
 
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
+
+        builder.Services.AddSingleton<IAccountRepository, AccountRepository>();
+        builder.Services.AddScoped<IIbanServie, IbanService>();
+        builder.Services.AddScoped<IAccountService, AccountService>();
 
         var app = builder.Build();
 

@@ -1,3 +1,6 @@
+using FictitiousBanking.Api.Accounts.Dtos;
+using FictitousBanking.Application.Accounts;
+using FictitousBanking.Application.Accounts.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FictitiousBanking.Api.Controllers;
@@ -6,20 +9,24 @@ namespace FictitiousBanking.Api.Controllers;
 [Route("[controller]")]
 public class AccountController : ControllerBase
 {
-    private static readonly string[] Summaries =
-    [
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    ];
+    private IAccountService _accountService;
 
-    [HttpGet(Name = "GetAccounts")]
-    public IEnumerable<WeatherForecast> Gets()
+    public AccountController(IAccountService accountService)
     {
-        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        _accountService = accountService;
+    }
+
+    [HttpPost(Name = "CreateAccount")]
+    public async Task<IActionResult> Create(AccountCreationDto account)
+    {
+        var creationRequest = new AccountCreationModel()
         {
-            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            TemperatureC = Random.Shared.Next(-20, 55),
-            Summary = Summaries[Random.Shared.Next(Summaries.Length)]
-        })
-        .ToArray();
+            FirstName = account.FirstName,
+            LastName = account.LastName,
+        };
+
+        await _accountService.CreateAccount(creationRequest);
+
+        return Ok(account);
     }
 }

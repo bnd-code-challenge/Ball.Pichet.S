@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\FictitousBanking.Domain\FictitousBanking.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

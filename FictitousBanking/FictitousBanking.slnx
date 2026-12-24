@@ -1,8 +1,16 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/FictitiousBanking.Api/FictitiousBanking.Api.csproj" />
-    <Project Path="src/FictitousBanking.Application/FictitousBanking.Application.csproj" Id="a61752c8-9337-463b-89f2-fc090b9b6e83" />
+    <Project Path="src/FictitiousBanking.Api/FictitiousBanking.Api.csproj">
+      <BuildDependency Project="src/FictitousBanking.Application/FictitousBanking.Application.csproj" />
+      <BuildDependency Project="src/FictitousBanking.Infrastructure/FictitousBanking.Infrastructure.csproj" />
+    </Project>
+    <Project Path="src/FictitousBanking.Application/FictitousBanking.Application.csproj" Id="a61752c8-9337-463b-89f2-fc090b9b6e83">
+      <BuildDependency Project="src/FictitousBanking.Domain/FictitousBanking.Domain.csproj" />
+      <BuildDependency Project="src/FictitousBanking.Infrastructure/FictitousBanking.Infrastructure.csproj" />
+    </Project>
     <Project Path="src/FictitousBanking.Domain/FictitousBanking.Domain.csproj" Id="9a054e02-ddd0-4559-af82-c19b611ded93" />
-    <Project Path="src/FictitousBanking.Infrastructure/FictitousBanking.Infrastructure.csproj" Id="21bf1f52-cf4f-4085-88e9-5744f80f306c" />
+    <Project Path="src/FictitousBanking.Infrastructure/FictitousBanking.Infrastructure.csproj" Id="21bf1f52-cf4f-4085-88e9-5744f80f306c">
+      <BuildDependency Project="src/FictitousBanking.Domain/FictitousBanking.Domain.csproj" />
+    </Project>
   </Folder>
 </Solution>
